@@ -17,3 +17,8 @@ __pycache__/
 .Rproj.user/
 /docs/icloud_delete_manifest_*.csv
 /docs/points_copies_delete_manifest_*.csv
+
+# per-project checks for private projects, kept locally only
+verification/HCRA_*
+verification/hc_easement_simulations_*
+verification/hennepin_conservation_easements_*

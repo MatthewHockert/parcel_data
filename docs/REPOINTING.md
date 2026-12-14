@@ -95,7 +95,7 @@ Rules:
   identical except VIEWID; each point within 1 m or inside the same parcel).
 - If the old read applied a `query`/`wkt_filter`/column subset, apply the same
   subset to both sides before comparing.
-- If an old path no longer exists (e.g. `Desktop/HCRA/shp_plan_regonal_parcels_*`),
+- If an old path no longer exists (e.g. `<old project>/shp_plan_regonal_parcels_*`),
   the script was already broken: repoint it anyway and record
   "old path missing; store partition already verified in
   docs/store_verification.csv" instead of a comparison.
