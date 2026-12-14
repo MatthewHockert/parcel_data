@@ -15,8 +15,8 @@ add <- function(r, site, mode, note = "") {
 }
 MISSING <- "old path missing; store partition already verified in docs/store_verification.csv"
 
-## ramsey_parcels.R:33 -- loop 2014:2022 over ~/Desktop/HCRA/shp_plan_regonal_parcels_<yr>
-stopifnot(!dir.exists("~/Desktop/HCRA/shp_plan_regonal_parcels_2014"))
+## ramsey_parcels.R:33 -- loop 2014:2022 over ~/Desktop/<project-d>/shp_plan_regonal_parcels_<yr>
+stopifnot(!dir.exists("~/Desktop/<project-d>/shp_plan_regonal_parcels_2014"))
 for (yr in 2014:2022) add(tibble(label = sprintf("%d Ramsey", yr), ok = TRUE), "ramsey_parcels.R:33", "missing", MISSING)
 
 ## ramsey_parcels.R:137 -- 2023 gdb (exact)

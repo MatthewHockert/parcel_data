@@ -19,7 +19,7 @@
 
 ## In flight at pause (agents; they never delete or commit)
 - st_paul_rc_affordable_housing, matthew_maps + housing_reform + vacant_land blog,
-  HCRA + hwy-36 + hc_easement_simulations + hennepin_conservation_easements +
+  <project-d> + hwy-36 + <project-a> + <project-b> +
   hennepin_sprawl: repointing + verification (`verification/<project>_results.csv`).
 - scenic-quality: DONE overnight. clean_parcels.py repointed (sys.path + import lines 61-62,
   SRC_CACHE_VERSION 1 -> 2 at line 110, read at lines 881-882, zip-missing exit -> note at
@@ -76,11 +76,11 @@
 - New point_method = "metrogis_rows" (+ orig_fid): Washington's published Points layer is one
   point per polygon at the plain centroid with ORIG_FID = row - 1; exact on Washington 2015.
   (Ramsey/Hennepin Points use "metrogis": one point per PIN, nudged inside.)
-- HCRA_R/intersection.R:210 reads the 2023 gdb with no layer => silently Parcels2023Anoka;
+- <project-d>/intersection.R:210 reads the 2023 gdb with no layer => silently Parcels2023Anoka;
   likely meant Hennepin. Repoint preserved the behavior; flag for Matt.
 - Not in the store (left in place, not to be deleted): plan_parcels_open gdb/gpkg reads in
-  hc_easement_simulations (county_analysis.R:19, city_reports.R:892,
-  dayton_easement_app/data_prep.R:113, build_offset_benchmarks.R:131) and HCRA intersection.R:11.
+  <project-a> (county_analysis.R:19, city_reports.R:892,
+  <project-c>/data_prep.R:113, build_offset_benchmarks.R:131) and <project-d> intersection.R:11.
 - Diagnosis (verification/diagnosis_hwy36_mm2024.md): hwy-36 Washington files are byte-identical
   to the store (point rule was the only issue; fixed by metrogis_rows). matthew_maps' 2024 gdb is a
   later (Dec 2025) public download with OWNER_NAME/OWNER_MORE/TAX_NAME stripped in every layer;
@@ -89,7 +89,7 @@
 
 ## Paused again 2026-11-08 (Matt left)
 Agents may still be finishing (they never delete or commit): st_paul_rc (exact rechecks +
-Hennepin/gdb/Points/2025/SQL subsets), Hennepin group (re-apply hc_easement + hcra_paper
+Hennepin/gdb/Points/2025/SQL subsets), Hennepin group (re-apply <project-a> + <project-b>
 02_build_exposure with as_shapefile; then hwy-36 with metrogis_rows + orig_fid), matthew_maps
 group (2024 shapefile reads with as_shapefile; index.qmd 2024 gdb re-apply).
 Remaining after they report:
@@ -109,8 +109,8 @@ Remaining after they report:
   "old" read on the parcel_data/data/raw copy of the same file (same name and byte size per
   docs/move_manifest.csv; downloaded copies were confirmed byte-identical with cmp). That
   unblocks verification without waiting on iCloud.
-- Hennepin-group final: hc_easement_simulations 18/18 exact; hcra_paper 02_build_exposure 19/19 +
-  18/18 exact (as_shapefile for 2021/2024). HCRA, ag_preserve, hennepin_sprawl unchanged (pass).
+- Hennepin-group final: <project-a> 18/18 exact; <project-b> 02_build_exposure 19/19 +
+  18/18 exact (as_shapefile for 2021/2024). <project-d>, <project-e>, hennepin_sprawl unchanged (pass).
 - hwy-36 NOT repointed (scripts byte-identical to originals; edits saved in scratchpad
   hwy36_*.R.new). Washington Points: 2015-2019 within 2.2 mm (float rounding); 2020: 71% within
   1 cm, rest up to 1.41 m regardless of polygon repair (Points file built from slightly different
@@ -204,15 +204,15 @@ Remaining after it reports:
   (moving iCloud-only files out of synced folders would download them) to
   ~/.Trash/parcel_cleanup_<tier>_20261109/, manifest docs/trash_manifest_<tier>_20261109.csv for an
   exact restore. Nothing permanently deleted; space returns when Matt empties the Trash.
-- Tier 1 (no code reads them): 974 files, 46.24 GB. ~/Desktop/UMN/hennepin_conservation_easements
+- Tier 1 (no code reads them): 974 files, 46.24 GB. ~/Desktop/UMN/<project-b>
   parcel files (the folder's other data stays: housing_reform main.R reads it), ~/Downloads MetroGIS
   folders (incl. the 2022 Points copy; a parcel_data/verification script's "old" read of the 2023
   gdb there can no longer be rerun), st_paul_rc shp_plan_regional_parcels (the ONLY raw 2025 Points:
   the verified Parquet is now the archive, per Matt 11-08), brownfield 2023 gdb.
-- Tier 2 (named only by dead code): 1,785 files, 107.16 GB. research/hennepin_conservation_easements
-  (only reader: hcra_paper/archive/2024-2025_original/parcel_analysis.R, an archived original),
-  matthew_maps except Points, hc_easement_simulations, brownfield data/raw/parcels except 2024,
-  housing_reform, vacant_land (their base_file_path leftovers point at ~/Desktop/HCRA).
+- Tier 2 (named only by dead code): 1,785 files, 107.16 GB. research/<project-b>
+  (only reader: <project-b>/archive/2024-2025_original/parcel_analysis.R, an archived original),
+  matthew_maps except Points, <project-a>, brownfield data/raw/parcels except 2024,
+  housing_reform, vacant_land (their base_file_path leftovers point at ~/Desktop/<project-d>).
 - KEPT, still read live (delete after a verified repoint):
     matthew_maps Points shapefiles, 38.4 GB: green_line_access/R/build_green_line_panel.R:50,
       build_stpaul_origins.R:58/79, build_stpaul_value_panel.R:98 st_read
@@ -278,13 +278,13 @@ Remaining after it reports:
 - Repo made usable by others: no hard-coded home paths in the readers, Setup section, CITATION.cff,
   MIT LICENSE, python/requirements.txt, README in the standard project layout.
 - code/12_delete_points_copies.py --delete (Matt approved): every Parcels<yr><County>Points.* and
-  All7Points.* copy outside AO / AOData, 1,020 iCloud-only files, 60.25 GB, from hc_easement_simulations,
-  hennepin_conservation_easements, matthew_maps_saint_paul, vacant_land_fees_st_paul_blog and
+  All7Points.* copy outside AO / AOData, 1,020 iCloud-only files, 60.25 GB, from <project-a>,
+  <project-b>, matthew_maps_saint_paul, vacant_land_fees_st_paul_blog and
   minneapolis_st_paul_housing_reform_paper. No code read them (Points come from
   read_parcels(layer = "points")). Manifest docs/points_copies_delete_manifest_20261110.csv (local only).
   The earlier rule (10) had kept these because their verified source copies sit in AO / AOData,
   which were never trashed, so no size was on record. Original Points files survive only in AO / AOData.
-- hc_easement_simulations: leftover release folders (metadata, previews, attribute PDFs, .lyr; 6 MB)
+- <project-a>: leftover release folders (metadata, previews, attribute PDFs, .lyr; 6 MB)
   moved to the Trash.
 - scenic-quality: clean_parcels.py (reads the store via PARCEL_HOME) committed locally, not pushed
   (McWay's repo). Its two MetroGIS zips (2021 and 2024 GeoPackages, 0.98 GB, iCloud-only) deleted.

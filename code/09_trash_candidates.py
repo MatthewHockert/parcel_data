@@ -38,14 +38,14 @@ def is_points(p):
 # tier -> list of (folder prefix, exclude(path) -> bool)
 TIERS = {
     "tier1": [
-        (HOME + "/Desktop/UMN/hennepin_conservation_easements/", None),
+        (HOME + "/Desktop/UMN/<project-b>/", None),
         (HOME + "/Downloads/", None),
         (PI + "st_paul_rc_affordable_housing/shp_plan_regional_parcels/", None),
         (HOME + "/research/brownfield_stpaul/data/raw/parcels/2023/plan_regonal_parcels_2023.gdb/", None),
     ],
     "tier2": [
-        (HOME + "/research/hennepin_conservation_easements/", None),
-        (HOME + "/Desktop/UMN/hc_easement_simulations/", None),
+        (HOME + "/research/<project-b>/", None),
+        (HOME + "/Desktop/UMN/<project-a>/", None),
         (PI + "matthew_maps_saint_paul/", is_points),          # Points still read live by green_line
         (HOME + "/research/brownfield_stpaul/data/raw/parcels/",
          lambda p: "/data/raw/parcels/2024/" in p),             # 2024 read by load-brownfields chunk

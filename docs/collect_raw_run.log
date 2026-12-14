@@ -3,9 +3,9 @@ polygon component files found: 5365  distinct year-county-ext: 1064
 [1] "~/Desktop/Personal Info/matthew_maps_saint_paul/Archive/fgdb_plan_regonal_parcels_2023/plan_regonal_parcels_2023.gdb"           
 [2] "~/Desktop/Personal Info/minneapolis_st_paul_housing_reform_paper/fgdb_plan_regonal_parcels_2023/plan_regonal_parcels_2023.gdb"  
 [3] "~/Desktop/Personal Info/st_paul_rc_affordable_housing/data/Archive/fgdb_plan_regonal_parcels_2023/plan_regonal_parcels_2023.gdb"
-[4] "~/Desktop/UMN/hc_easement_simulations/data/fgdb_plan_regonal_parcels_2023/plan_regonal_parcels_2023.gdb"                        
+[4] "~/Desktop/UMN/<project-a>/data/fgdb_plan_regonal_parcels_2023/plan_regonal_parcels_2023.gdb"                        
 [5] "~/Downloads/fgdb_plan_regonal_parcels_2023/plan_regonal_parcels_2023.gdb"                                                       
-[6] "~/research/hennepin_conservation_easements/hcra_paper/data/fgdb_plan_regonal_parcels_2023/plan_regonal_parcels_2023.gdb"        
+[6] "~/research/<project-b>/data/fgdb_plan_regonal_parcels_2023/plan_regonal_parcels_2023.gdb"        
 [7] "<PARCEL_HOME>/data/raw/2023/plan_regonal_parcels_2023.gdb"                                                             
 year-county combos missing a required component:
 # A tibble: 0 × 3
@@ -21,11 +21,11 @@ components whose copies differ in size: 0
    project                                                           files    gb
    <chr>                                                             <int> <dbl>
  1 Desktop/Personal Info/matthew_maps_saint_paul/Archive               123  13.6
- 2 Desktop/UMN/hc_easement_simulations/data                            359  10.8
- 3 research/hennepin_conservation_easements/hcra_paper/data            106   9.1
+ 2 Desktop/UMN/<project-a>/data                            359  10.8
+ 3 research/<project-b>/data            106   9.1
  4 Downloads                                                           112   6.7
  5 Desktop/Personal Info/minneapolis_st_paul_housing_reform_paper       44   3.9
- 6 Desktop/UMN/hennepin_conservation_easements/hcra_paper/data         134   3.9
+ 6 Desktop/UMN/<project-b>/data         134   3.9
  7 Desktop/AO/hwy-36-job-access/hwy-36/data/washington_county_parce…    32   1.7
  8 Desktop/AOData/hwy-36-job-access/hwy-36/data/washington_county_p…    30   1  
  9 research/brownfield_stpaul/data/raw/parcels/2018/Parcels2018Rams…     1   0.6
@@ -135,7 +135,7 @@ wrote docs/move_manifest.csv
 17:56 2021 done; free 11.5 GB
 17:56 2022 done; free 11.5 GB
 17:56 2024 done; free 11.5 GB
-2023 gdb copied from ~/research/hennepin_conservation_easements/hcra_paper/data/fgdb_plan_regonal_parcels_2023/plan_regonal_parcels_2023.gdb  size (GB): 2.14 
+2023 gdb copied from ~/research/<project-b>/data/fgdb_plan_regonal_parcels_2023/plan_regonal_parcels_2023.gdb  size (GB): 2.14 
 # A tibble: 2 × 3
   status         size_ok     n
   <chr>          <lgl>   <int>

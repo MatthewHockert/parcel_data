@@ -21,8 +21,8 @@ MANIFEST = PD + "/docs/icloud_delete_manifest_20261110.csv"
 
 # folders cleared in the live-read review; every project in them reads the store now
 CLEARED = [
-    HOME + "/Desktop/UMN/hennepin_conservation_easements/",
-    HOME + "/Desktop/UMN/hc_easement_simulations/",
+    HOME + "/Desktop/UMN/<project-b>/",
+    HOME + "/Desktop/UMN/<project-a>/",
     PI + "matthew_maps_saint_paul/",
     PI + "minneapolis_st_paul_housing_reform_paper/",
     PI + "vacant_land_fees_st_paul_blog/",
